@@ -34,16 +34,6 @@ func (apiCfg *apiConfig) handleCreateuser(w http.ResponseWriter, r *http.Request
 	}
 	respondwithJson(w,200,databaseUserToUser(user))
 }
-func (apicfg *apiConfig) Getuserbyapi(w http.ResponseWriter,r *http.Request){
-	apikey,err:=auth.Getapikey(r.Header)
-	if err!=nil{
-		respondwithJson(w,400,fmt.Sprintf("error:%v",err))
-		return
-	}
-	user,err:=apicfg.DB.GetUserByApikey(r.Context(),apikey)
-	if err!=nil{
-		respondwithJson(w,400,fmt.Sprintf("error:%v",err))
-		return
-	}
+func (apicfg *apiConfig) Getuserbyapi(w http.ResponseWriter,r *http.Request,user database.User){
 	respondwithJson(w,200,databaseUserToUser(user))
 }

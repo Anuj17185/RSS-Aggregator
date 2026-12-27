@@ -60,7 +60,7 @@ func main(){
 	v1router.Get("/healthz",handlereadiness)
 	v1router.Get("/err",handleerr)
 	v1router.Post("/user",apicfg.handleCreateuser)
-	v1router.Get("/user",apicfg.Getuserbyapi)
+	v1router.Get("/user",apicfg.middlewareauth(apicfg.Getuserbyapi))
 	router.Mount("/v1",v1router)
 
 
