@@ -61,6 +61,8 @@ func main(){
 	v1router.Get("/err",handleerr)
 	v1router.Post("/user",apicfg.handleCreateuser)
 	v1router.Get("/user",apicfg.middlewareauth(apicfg.Getuserbyapi))
+	v1router.Post("/feed",apicfg.middlewareauth(apicfg.handleCreatefeed))
+	v1router.Get("/feeds",apicfg.handlegetfeeds)
 	router.Mount("/v1",v1router)
 
 
